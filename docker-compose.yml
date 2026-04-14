@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  ec_webhook:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - SHOPIFY_WEBHOOK_SECRET=${SHOPIFY_WEBHOOK_SECRET}
+      - SHOPEE_API_KEY=${SHOPEE_API_KEY}
+      - SHOPEE_SHOP_ID=${SHOPEE_SHOP_ID}
+    env_file:
+      - .env
+    restart: unless-stopped
